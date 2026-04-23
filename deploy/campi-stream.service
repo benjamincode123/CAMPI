@@ -1,0 +1,19 @@
+[Unit]
+Description=CampiStream - Raspberry Pi LAN MJPEG video server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=campi
+Group=video
+WorkingDirectory=/opt/campi-stream
+ExecStart=/opt/campi-stream/campi-stream
+Restart=on-failure
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+Environment=DOTNET_ENVIRONMENT=Production
+
+[Install]
+WantedBy=multi-user.target
