@@ -20,13 +20,16 @@ dotnet publish "$root\CampiStream.csproj" `
     -o $publishDir
 
 Copy-Item -Force (Join-Path $root "deploy\campi-stream.service") $publishDir
+Copy-Item -Force (Join-Path $root "deploy\campi-rtmp-relay.service") $publishDir
 Copy-Item -Force (Join-Path $root "deploy\install-on-pi.sh") $publishDir
+Copy-Item -Force (Join-Path $root "deploy\rtmp-relay.sh") $publishDir
+Copy-Item -Force (Join-Path $root "deploy\rtmp-relay.env") $publishDir
 Copy-Item -Force (Join-Path $root "appsettings.json") $publishDir
 
 # Force LF line endings on files the Pi will execute (Windows editors love CRLF,
 # which bash interprets as a literal \r and then crashes with "invalid option name").
 $utf8NoBom = New-Object System.Text.UTF8Encoding $false
-foreach ($name in @('install-on-pi.sh','campi-stream.service')) {
+foreach ($name in @('install-on-pi.sh','campi-stream.service','campi-rtmp-relay.service','rtmp-relay.sh')) {
     $path = Join-Path $publishDir $name
     if (Test-Path $path) {
         $text = [System.IO.File]::ReadAllText($path) -replace "`r`n","`n" -replace "`r","`n"
